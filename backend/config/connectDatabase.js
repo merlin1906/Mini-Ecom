@@ -1,10 +1,19 @@
-const mongoose=require('mongoose');
 
+const mongoose = require('mongoose');
 
+const connectDatabase = async () => {
+    try {
+        const con = await mongoose.connect(process.env.DB_URL, {
+            autoSelectFamily: false
+        });
 
-const connectDatabase=()=>{
-    mongoose.connect(process.env.DB_URL).then((con)=>{
-        console.log('MongoDB connected to host:'+con.connection.host);
-    })
+        console.log(
+            'MongoDB connected to host: ' + con.connection.host
+        );
+    } catch (error) {
+        console.error('MongoDB connection failed:', error);
+        process.exit(1);
+    }
 };
-module.exports=connectDatabase;
+
+module.exports = connectDatabase;
